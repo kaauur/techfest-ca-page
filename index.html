@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techfest IIT Bombay | CA Program - Cybernetic Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesque:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #07080d;
+            --card-bg: rgba(13, 17, 28, 0.7);
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff007f;
+            --text-main: #e2e8f0;
+            --text-muted: #8a99ad;
+            --border-glow: rgba(0, 240, 255, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Space Grotesque', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(ff, 0, 7f, 0.03) 0%, transparent 40%);
+        }
+
+        /* Utility System Ticker */
+        .system-status {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--neon-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--neon-cyan);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Header / Navbar */
+        header {
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            backdrop-filter: blur(8px);
+            position: fixed;
+            top: 0;
+            z-index: 100;
+            background: rgba(7, 8, 13, 0.8);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.25rem;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #fff, var(--neon-cyan));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 1rem 4rem 1rem;
+            position: relative;
+        }
+
+        .glitch-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin: 1.5rem 0;
+            letter-spacing: -1px;
+        }
+
+        .glitch-title span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--neon-cyan);
+            filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.3));
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.35rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        /* Cyberpunk Button */
+        .btn-cyber {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--neon-cyan);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            clip-path: polygon(90% 0, 100% 34%, 100% 100%, 10% 100%, 0 66%, 0 0);
+        }
+
+        .btn-cyber::after {
+            content: ' ';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--neon-cyan);
+            z-index: -1;
+            transition: transform 0.3s ease;
+            transform: scaleX(0);
+            transform-origin: right;
+        }
+
+        .btn-cyber:hover {
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+        }
+
+        .btn-cyber:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Main Layout Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--neon-cyan), transparent);
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            padding: 2.5rem 2rem;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 10px; height: 10px;
+            border-top: 2px solid var(--neon-pink);
+            border-left: 2px solid var(--neon-pink);
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .card-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            color: var(--neon-pink);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .cyber-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .cyber-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .form-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            padding: 3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: rgba(7, 8, 13, 0.6);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            color: #fff;
+            font-family: 'Space Grotesque', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        @media (max-width: 768px) {
+            header { padding: 1rem 5%; }
+            .form-wrapper { padding: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">TECHFEST '26</div>
+        <div class="system-status">
+            <div class="status-dot"></div>
+            <span>Node: Active</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="system-status" style="margin-bottom: 1rem;">
+                <span>[ Protocol: Human-Machine Interface ]</span>
+            </div>
+            <h1 class="glitch-title">Augment Your<br><span>Campus Network</span></h1>
+            <p class="hero-subtitle">Become the core processing unit of India's premier tech festival at your college. Integrate with Techfest IIT Bombay as a Campus Ambassador.</p>
+            <button class="btn-cyber" onclick="document.getElementById('register').scrollIntoView({behavior: 'smooth'});">Initialize Upgrade</button>
+        </section>
+
+        <section class="container">
+            <h2>System Upgrades</h2>
+            <div class="grid-container">
+                <div class="cyber-card">
+                    <span class="card-num">// MODULE 01</span>
+                    <h3>Strategic Network</h3>
+                    <p>Connect with a sprawling collective of 2,500+ student leads across global institutions, building high-value professional telemetry.</p>
+                </div>
+                <div class="cyber-card">
+                    <span class="card-num">// MODULE 02</span>
+                    <h3>Skill Augmentation</h3>
+                    <p>Upgrade your baseline soft skills through targeted command structures in public relations, advanced management, and system execution.</p>
+                </div>
+                <div class="cyber-card">
+                    <span class="card-num">// MODULE 03</span>
+                    <h3>Access & Clearance</h3>
+                    <p>Secure premium credentials, including fast-track entry to main-stage tech events, verified certifications, and exclusive rewards.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="register">
+            <h2>Core Initialization</h2>
+            <div class="form-wrapper">
+                <form onsubmit="event.preventDefault(); alert('Telemetry transmitted successfully.');">
+                    <div class="form-group">
+                        <label for="name">Identifier (Full Name)</label>
+                        <input type="text" id="name" required placeholder="e.g., Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Communication Channel (Email)</label>
+                        <input type="email" id="email" required placeholder="name@domain.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="college">Institutional Node (College Name)</label>
+                        <input type="text" id="college" required placeholder="University name">
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Current Engine Phase (Year of Study)</label>
+                        <select id="year">
+                            <option>Phase 1 (1st Year)</option>
+                            <option>Phase 2 (2nd Year)</option>
+                            <option>Phase 3 (3rd Year)</option>
+                            <option>Phase 4 (4th Year+)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-cyber" style="width: 100%; margin-top: 1rem;">Activate Interface</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Techfest IIT Bombay. All background systems operational.</p>
+    </footer>
+
+</body>
+</html>
